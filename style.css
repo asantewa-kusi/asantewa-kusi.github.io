@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #e9e9ee; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; }
+
+/* Hver side tar hele skjermen, og man blar sidelengs */
+.deck {
+  height: 100vh; display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+}
+.deck::-webkit-scrollbar { display: none; }
+.slide {
+  flex: 0 0 100%; height: 100%; scroll-snap-align: center;
+  display: flex; align-items: center; justify-content: center; padding: 3vh 3vw 9vh;
+}
+.slide img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  border-radius: 6px; box-shadow: 0 6px 30px rgba(0,0,0,.12); background: #fff;
+}
+
+.controls {
+  position: fixed; bottom: 2.2vh; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.1);
+}
+.controls button {
+  border: 0; background: transparent; font-size: 20px; width: 40px; height: 40px;
+  border-radius: 50%; cursor: pointer; color: #333;
+}
+.controls button:hover, .controls button:focus-visible { background: #eef; outline: none; }
+#teller { font-size: 14px; min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.kontakt { position: fixed; bottom: calc(2.2vh + 6px); right: 18px; display: flex; gap: 16px; font-size: 14px; }
+.kontakt a { color: #333; text-decoration: none; background: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 999px; }
+.kontakt a:hover { text-decoration: underline; }
+
+/* Mobil: bla nedover i stedet for sidelengs */
+@media (max-width: 700px) {
+  .deck { height: auto; flex-direction: column; overflow: visible; scroll-snap-type: none; }
+  .slide { flex: none; height: auto; padding: 12px; }
+  .controls { display: none; }
+  .kontakt { position: static; justify-content: center; padding: 12px 0 24px; }
+}
