@@ -1,42 +1,114 @@
-* { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; background: #e9e9ee; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; }
-
-/* Hver side tar hele skjermen, og man blar sidelengs */
-.deck {
-  height: 100vh; display: flex; overflow-x: auto; overflow-y: hidden;
-  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
-}
-.deck::-webkit-scrollbar { display: none; }
-.slide {
-  flex: 0 0 100%; height: 100%; scroll-snap-align: center;
-  display: flex; align-items: center; justify-content: center; padding: 3vh 3vw 9vh;
-}
-.slide img {
-  max-width: 100%; max-height: 100%; width: auto; height: auto;
-  border-radius: 6px; box-shadow: 0 6px 30px rgba(0,0,0,.12); background: #fff;
+/* Farger og skrift hentet fra Figma-porteføljen */
+:root {
+  --marine: #13285a;
+  --tekst: #3b3f47;
+  --dempet: #6b7080;
+  --bakgrunn: #f6f6f8;
+  --kort: #ffffff;
+  --linje: #e3e4ea;
+  --serif: "Times New Roman", Georgia, "Liberation Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.controls {
-  position: fixed; bottom: 2.2vh; left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 14px;
-  background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 999px;
-  box-shadow: 0 2px 12px rgba(0,0,0,.1);
-}
-.controls button {
-  border: 0; background: transparent; font-size: 20px; width: 40px; height: 40px;
-  border-radius: 50%; cursor: pointer; color: #333;
-}
-.controls button:hover, .controls button:focus-visible { background: #eef; outline: none; }
-#teller { font-size: 14px; min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { background: var(--bakgrunn); color: var(--tekst); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--marine); }
 
-.kontakt { position: fixed; bottom: calc(2.2vh + 6px); right: 18px; display: flex; gap: 16px; font-size: 14px; }
-.kontakt a { color: #333; text-decoration: none; background: rgba(255,255,255,.85); padding: 6px 12px; border-radius: 999px; }
-.kontakt a:hover { text-decoration: underline; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
-/* Mobil: bla nedover i stedet for sidelengs */
-@media (max-width: 700px) {
-  .deck { height: auto; flex-direction: column; overflow: visible; scroll-snap-type: none; }
-  .slide { flex: none; height: auto; padding: 12px; }
-  .controls { display: none; }
-  .kontakt { position: static; justify-content: center; padding: 12px 0 24px; }
+/* Toppmeny */
+.topp {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 28px; background: rgba(246,246,248,.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linje);
+}
+.logo { font-family: var(--serif); font-size: 20px; color: var(--marine); text-decoration: none; }
+.topp nav { display: flex; gap: 22px; }
+.topp nav a { color: var(--tekst); text-decoration: none; font-size: 15px; }
+.topp nav a:hover, .topp nav a:focus-visible { color: var(--marine); text-decoration: underline; }
+
+/* Overskrifter og tekst */
+h1, h2, h3 { font-family: var(--serif); color: var(--marine); font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(44px, 7vw, 76px); margin-bottom: 14px; }
+h2 { font-size: clamp(32px, 4.5vw, 46px); margin-bottom: 14px; }
+h3 { font-size: 28px; margin: 56px 0 12px; }
+.eyebrow { font-family: var(--serif); text-transform: uppercase; letter-spacing: .18em; font-size: 13px; color: var(--dempet); margin-bottom: 14px; }
+.lead { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 24px); color: #4a4e58; max-width: 760px; margin-bottom: 18px; }
+.tekst { max-width: 720px; margin-bottom: 14px; }
+
+/* Intro */
+.intro { padding-top: 90px; padding-bottom: 80px; }
+.utdanning { list-style: none; margin-top: 30px; display: grid; gap: 14px; max-width: 720px; }
+.utdanning li { background: var(--kort); border: 1px solid var(--linje); border-radius: 10px; padding: 14px 18px; display: flex; flex-direction: column; }
+.utdanning strong { color: var(--marine); font-family: var(--serif); font-size: 19px; font-weight: 400; }
+.utdanning span { font-size: 14px; color: var(--dempet); }
+
+/* Prosjekter */
+.prosjekt { background: var(--kort); border-top: 1px solid var(--linje); padding: 80px 0 90px; }
+.prosjekt + .prosjekt { background: var(--bakgrunn); }
+.merke {
+  display: inline-block; background: #fff4d6; color: #7a5600; border: 1px solid #f1dc9c;
+  font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 28px;
+}
+.fakta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 10px 0 10px; padding: 20px 0; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+.fakta dt { font-family: var(--serif); text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--marine); font-weight: 700; margin-bottom: 4px; }
+.fakta dd { font-size: 15px; }
+
+/* Mobilrammer rundt app-skjermbildene */
+.telefoner {
+  display: flex; justify-content: center; gap: 34px; flex-wrap: wrap;
+  max-width: 1180px; margin: 44px auto; padding: 0 24px;
+}
+.telefoner figure { width: 220px; display: flex; flex-direction: column; align-items: center; }
+.telefon {
+  width: 100%; border: 9px solid #15161a; border-radius: 30px; overflow: hidden; background: #15161a;
+  box-shadow: 0 14px 34px rgba(19,40,90,.16);
+}
+.telefon img { width: 100%; }
+.telefoner figcaption { margin-top: 12px; font-size: 14px; color: var(--dempet); text-align: center; line-height: 1.45; }
+.telefoner figcaption strong { color: var(--tekst); }
+
+.to-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 20px; }
+.to-bilder img { border-radius: 10px; aspect-ratio: 2 / 1; object-fit: cover; width: 100%; }
+.to-bilder figcaption { font-size: 15px; margin-top: 10px; color: var(--tekst); }
+
+.etikett { font-family: var(--serif); text-transform: uppercase; letter-spacing: .16em; font-size: 14px; color: var(--marine); font-weight: 700; margin: 10px 0 4px; }
+
+.galleri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 36px 0 30px; }
+.galleri img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; }
+
+/* Om meg */
+.om-meg { padding-top: 90px; padding-bottom: 70px; border-top: 1px solid var(--linje); }
+.om-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+.om-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.om-bilder img { width: 100%; height: 190px; object-fit: cover; border-radius: 10px; }
+.om-bilder img:first-child { grid-row: span 2; height: 392px; }
+
+/* Kontakt */
+.kontakt { padding-top: 40px; padding-bottom: 60px; }
+.kontakt-lenker { display: flex; flex-wrap: wrap; gap: 12px; }
+.kontakt-lenker a {
+  background: var(--marine); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-size: 15px;
+}
+.kontakt-lenker a:hover, .kontakt-lenker a:focus-visible { background: #0b1a3d; }
+.bunn { padding-bottom: 40px; font-size: 13px; color: var(--dempet); }
+
+/* Mobil */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .topp { padding: 12px 16px; }
+  .topp nav { gap: 14px; }
+  .logo { font-size: 17px; }
+  .intro { padding-top: 50px; padding-bottom: 50px; }
+  .prosjekt { padding: 56px 0 60px; }
+  .fakta { grid-template-columns: 1fr 1fr; }
+  /* telefonene blas sidelengs på mobil */
+  .telefoner { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding-bottom: 8px; }
+  .telefoner figure { flex: 0 0 62%; scroll-snap-align: center; }
+  .to-bilder, .om-grid { grid-template-columns: 1fr; }
+  .galleri { grid-template-columns: 1fr 1fr; }
+  .galleri img { height: 200px; }
 }

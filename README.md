@@ -1,5 +1,5 @@
 # Portefølje – Asantewa Kusi
 
-Porteføljen min som nettside. Bla med piltastene eller knappene nederst.
+Porteføljen min som nettside: https://asantewa-kusi.github.io
 
-Laget med HTML, CSS og JavaScript, og publisert med GitHub Pages.
+Laget med HTML og CSS, og publisert med GitHub Pages.
