@@ -71,7 +71,7 @@ h3 { font-size: 28px; margin: 56px 0 12px; }
   width: 100%; border: 9px solid #15161a; border-radius: 30px; overflow: hidden; background: #15161a;
   box-shadow: 0 14px 34px rgba(19,40,90,.16);
 }
-.telefon img { width: 100%; }
+.telefon img { width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top center; }
 .telefoner figcaption { margin-top: 12px; font-size: 14px; color: var(--dempet); text-align: center; line-height: 1.45; }
 .telefoner figcaption strong { color: var(--tekst); }
 
